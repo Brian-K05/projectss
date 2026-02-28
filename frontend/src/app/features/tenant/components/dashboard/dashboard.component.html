@@ -1,0 +1,145 @@
+<app-header></app-header>
+
+<div class="tenant-dashboard">
+  <div class="container">
+    <!-- Dashboard View -->
+    <div *ngIf="currentView === 'dashboard'">
+      <h1>Tenant Dashboard</h1>
+      
+      <!-- Become Landlord Section -->
+      <div *ngIf="authService.isTenant() && !authService.isLandlord()" class="become-landlord-banner">
+        <mat-card class="landlord-banner-card">
+          <mat-card-content>
+            <div class="banner-content">
+              <div class="banner-text">
+                <h2>
+                  <mat-icon>business</mat-icon>
+                  Want to List Your Property?
+                </h2>
+                <p>Become a landlord and start listing your properties for rent or sale in Tacloban City.</p>
+              </div>
+              <button 
+                mat-raised-button 
+                color="primary"
+                (click)="goToBecomeLandlord()"
+                class="banner-button">
+                <mat-icon>arrow_forward</mat-icon>
+                Become a Landlord
+              </button>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      </div>
+
+      <!-- Landlord Application Status -->
+      <div *ngIf="hasLandlordApplication && landlordApplicationStatus === 'pending'" class="application-status-banner">
+        <mat-card class="status-banner pending">
+          <mat-card-content>
+            <div class="status-content">
+              <mat-icon>hourglass_empty</mat-icon>
+              <div class="status-text">
+                <h3>Landlord Application Pending</h3>
+                <p>Your application is under review. We'll notify you once it's been processed.</p>
+              </div>
+              <button mat-stroked-button (click)="goToBecomeLandlord()">View Status</button>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      </div>
+
+      <mat-tab-group>
+        <mat-tab label="My Rental Requests">
+          <div class="requests-list">
+            <mat-card *ngFor="let request of requests" class="request-card">
+              <mat-card-content>
+                <h3>{{ request.property?.title }}</h3>
+                <p>Status: {{ request.status }}</p>
+                <p *ngIf="request.message">{{ request.message }}</p>
+                <p *ngIf="request.rejection_reason" class="rejection-reason">
+                  Rejection reason: {{ request.rejection_reason }}
+                </p>
+                <div class="card-actions" *ngIf="request.status === 'pending'">
+                  <button mat-button color="warn" (click)="cancelRequest(request.id)">
+                    <mat-icon>cancel</mat-icon>
+                    Cancel Request
+                  </button>
+                </div>
+              </mat-card-content>
+            </mat-card>
+            <p *ngIf="requests.length === 0">No rental requests</p>
+          </div>
+        </mat-tab>
+        <mat-tab label="My Bids">
+          <div class="bids-list">
+            <mat-card *ngFor="let bid of bids" class="bid-card">
+              <mat-card-content>
+                <h3>{{ bid.property?.title }}</h3>
+                <p>Amount: {{ bid.amount | currency:'PHP':'symbol':'1.0-0' }}</p>
+                <p>Status: {{ bid.status }}</p>
+                <p *ngIf="bid.rejection_reason" class="rejection-reason">
+                  Rejection reason: {{ bid.rejection_reason }}
+                </p>
+                <div class="card-actions" *ngIf="bid.status === 'pending'">
+                  <button mat-button color="warn" (click)="withdrawBid(bid.id)">
+                    <mat-icon>cancel</mat-icon>
+                    Withdraw Bid
+                  </button>
+                </div>
+              </mat-card-content>
+            </mat-card>
+            <p *ngIf="bids.length === 0">No bids placed</p>
+          </div>
+        </mat-tab>
+      </mat-tab-group>
+    </div>
+
+    <!-- My Requests View -->
+    <div *ngIf="currentView === 'requests'">
+      <h1>My Rental Requests</h1>
+      <div *ngIf="!loading; else loadingTemplate">
+        <mat-card *ngFor="let request of requests" class="request-card">
+          <mat-card-content>
+            <h3>{{ request.property?.title }}</h3>
+            <p><strong>Status:</strong> {{ request.status }}</p>
+            <p *ngIf="request.message"><strong>Message:</strong> {{ request.message }}</p>
+            <p *ngIf="request.rejection_reason" class="rejection-reason">
+              <strong>Rejection reason:</strong> {{ request.rejection_reason }}
+            </p>
+            <p><strong>Property Address:</strong> {{ request.property?.address }}, {{ request.property?.city }}</p>
+            <p><strong>Price:</strong> {{ request.property?.price | currency:'PHP':'symbol':'1.0-0' }}</p>
+          </mat-card-content>
+        </mat-card>
+        <p *ngIf="requests.length === 0">No rental requests</p>
+      </div>
+      <ng-template #loadingTemplate>
+        <app-loading-spinner></app-loading-spinner>
+      </ng-template>
+    </div>
+
+    <!-- My Bids View -->
+    <div *ngIf="currentView === 'bids'">
+      <h1>My Bids</h1>
+      <div *ngIf="!loading; else loadingTemplate">
+        <mat-card *ngFor="let bid of bids" class="bid-card">
+          <mat-card-content>
+            <h3>{{ bid.property?.title }}</h3>
+            <p><strong>Bid Amount:</strong> {{ bid.amount | currency:'PHP':'symbol':'1.0-0' }}</p>
+            <p><strong>Property Price:</strong> {{ bid.property?.price | currency:'PHP':'symbol':'1.0-0' }}</p>
+            <p><strong>Status:</strong> {{ bid.status }}</p>
+            <p *ngIf="bid.rejection_reason" class="rejection-reason">
+              <strong>Rejection reason:</strong> {{ bid.rejection_reason }}
+            </p>
+            <p><strong>Property Address:</strong> {{ bid.property?.address }}, {{ bid.property?.city }}</p>
+          </mat-card-content>
+        </mat-card>
+        <p *ngIf="bids.length === 0">No bids placed</p>
+      </div>
+      <ng-template #loadingTemplate>
+        <app-loading-spinner></app-loading-spinner>
+      </ng-template>
+    </div>
+  </div>
+</div>
+
+<app-footer></app-footer>
+

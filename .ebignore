@@ -1,0 +1,47 @@
+# Elastic Beanstalk ignore file
+# Files that should NOT be deployed to EB
+
+node_modules/
+vendor/
+.git/
+.gitignore
+*.md
+!README.md
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Development files
+cleanup.sh
+deploy.sh
+deploy-to-aws.sh
+setup.sh
+run-seeders.sh
+rebuild-backend.sh
+
+# Documentation (keep only essential)
+!README.md
+!AWS_DEPLOYMENT_GUIDE.md
+!DEPLOYMENT_CHECKLIST.md
+
+# Test files
+**/*.spec.ts
+**/*Test.php
+backend/tests/
+coverage/
+
+# Build artifacts
+frontend/dist/
+frontend/.angular/
+backend/bootstrap/cache/*
+backend/storage/framework/cache/*
+backend/storage/framework/sessions/*
+backend/storage/framework/views/*
+

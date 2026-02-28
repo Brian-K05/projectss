@@ -1,0 +1,59 @@
+<mat-toolbar class="admin-header-toolbar">
+  <div class="admin-header-content">
+    <a routerLink="/admin/dashboard" class="admin-logo">
+      <mat-icon>admin_panel_settings</mat-icon>
+      <span class="gradient-text">Admin Panel</span>
+    </a>
+
+    <!-- Admin Navigation -->
+    <nav class="admin-nav-links">
+      <a routerLink="/admin/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+        <mat-icon>dashboard</mat-icon>
+        <span>Dashboard</span>
+      </a>
+      <a routerLink="/admin/landlords" routerLinkActive="active">
+        <mat-icon>people</mat-icon>
+        <span>Landlords</span>
+      </a>
+      <a routerLink="/admin/users" routerLinkActive="active">
+        <mat-icon>manage_accounts</mat-icon>
+        <span>Users</span>
+      </a>
+      <a routerLink="/admin/properties" routerLinkActive="active">
+        <mat-icon>home</mat-icon>
+        <span>Properties</span>
+      </a>
+      <a routerLink="/admin/requests" routerLinkActive="active">
+        <mat-icon>request_quote</mat-icon>
+        <span>Requests</span>
+      </a>
+      <a routerLink="/admin/bids" routerLinkActive="active">
+        <mat-icon>gavel</mat-icon>
+        <span>Bids</span>
+      </a>
+      <a routerLink="/admin/reports" routerLinkActive="active">
+        <mat-icon>assessment</mat-icon>
+        <span>Reports</span>
+      </a>
+    </nav>
+
+    <div class="admin-user-section">
+      <button mat-button [matMenuTriggerFor]="userMenu" class="admin-user-button">
+        <mat-icon>account_circle</mat-icon>
+        <span>{{ (user$ | async)?.name }}</span>
+        <mat-icon>arrow_drop_down</mat-icon>
+      </button>
+      <mat-menu #userMenu="matMenu">
+        <button mat-menu-item routerLink="/admin/dashboard">
+          <mat-icon>dashboard</mat-icon>
+          <span>Dashboard</span>
+        </button>
+        <button mat-menu-item (click)="logout()">
+          <mat-icon>logout</mat-icon>
+          <span>Logout</span>
+        </button>
+      </mat-menu>
+    </div>
+  </div>
+</mat-toolbar>
+

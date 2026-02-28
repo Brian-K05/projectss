@@ -1,0 +1,349 @@
+<app-admin-header></app-admin-header>
+
+<div class="admin-dashboard">
+  <div class="container">
+    <!-- Dashboard View -->
+    <div *ngIf="currentView === 'dashboard'">
+      <div class="dashboard-header">
+        <h1>Admin Dashboard</h1>
+        <p class="dashboard-subtitle">Manage landlords, properties, and view system reports</p>
+      </div>
+
+      <div class="stats-grid">
+        <mat-card class="stat-card">
+          <mat-card-content>
+            <div class="stat-icon">
+              <mat-icon>verified_user</mat-icon>
+            </div>
+            <h3>Approved Landlords</h3>
+            <p class="stat-number">{{ reports.landlords?.approved || 0 }}</p>
+          </mat-card-content>
+        </mat-card>
+        <mat-card class="stat-card">
+          <mat-card-content>
+            <div class="stat-icon">
+              <mat-icon>home</mat-icon>
+            </div>
+            <h3>Active Properties</h3>
+            <p class="stat-number">{{ reports.properties?.available || 0 }}</p>
+          </mat-card-content>
+        </mat-card>
+        <mat-card class="stat-card">
+          <mat-card-content>
+            <div class="stat-icon">
+              <mat-icon>hourglass_empty</mat-icon>
+            </div>
+            <h3>Pending Approvals</h3>
+            <p class="stat-number">{{ pendingLandlords.length }}</p>
+          </mat-card-content>
+        </mat-card>
+        <mat-card class="stat-card">
+          <mat-card-content>
+            <div class="stat-icon">
+              <mat-icon>assessment</mat-icon>
+            </div>
+            <h3>Total Properties</h3>
+            <p class="stat-number">{{ reports.properties?.total || 0 }}</p>
+          </mat-card-content>
+        </mat-card>
+      </div>
+
+      <mat-card class="pending-landlords">
+        <mat-card-header>
+          <mat-card-title>
+            <mat-icon>people</mat-icon>
+            Pending Landlord Approvals
+          </mat-card-title>
+          <mat-card-subtitle>Review and approve landlord applications</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <div *ngFor="let landlord of pendingLandlords" class="landlord-item">
+            <div class="landlord-info">
+              <h4>{{ landlord.user?.name }}</h4>
+              <p>{{ landlord.user?.email }}</p>
+              <p class="landlord-date">Applied: {{ landlord.created_at | date:'short' }}</p>
+            </div>
+            <div class="actions">
+              <button mat-raised-button color="primary" (click)="approveLandlord(landlord.id)">
+                <mat-icon>check</mat-icon>
+                Approve
+              </button>
+              <button mat-button color="warn" (click)="rejectLandlord(landlord.id, 'Rejected by admin')">
+                <mat-icon>close</mat-icon>
+                Reject
+              </button>
+            </div>
+          </div>
+          <div *ngIf="pendingLandlords.length === 0" class="empty-state">
+            <mat-icon>check_circle</mat-icon>
+            <p>No pending approvals</p>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <!-- All Landlords View -->
+    <div *ngIf="currentView === 'landlords'">
+      <div class="dashboard-header">
+        <h1>All Landlords</h1>
+        <p class="dashboard-subtitle">Manage all landlord accounts and applications</p>
+      </div>
+      
+      <!-- Pending Section -->
+      <mat-card class="section-card">
+        <mat-card-header>
+          <mat-card-title>
+            <mat-icon>hourglass_empty</mat-icon>
+            Pending Approvals
+          </mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div *ngFor="let landlord of pendingLandlords" class="landlord-item">
+            <div class="landlord-info">
+              <h4>{{ landlord.user?.name }}</h4>
+              <p>{{ landlord.user?.email }}</p>
+              <p class="landlord-date">Applied: {{ landlord.created_at | date:'short' }}</p>
+            </div>
+            <div class="actions">
+              <button mat-raised-button color="primary" (click)="approveLandlord(landlord.id)">
+                <mat-icon>check</mat-icon>
+                Approve
+              </button>
+              <button mat-button color="warn" (click)="rejectLandlord(landlord.id, 'Rejected by admin')">
+                <mat-icon>close</mat-icon>
+                Reject
+              </button>
+            </div>
+          </div>
+          <div *ngIf="pendingLandlords.length === 0" class="empty-state">
+            <mat-icon>check_circle</mat-icon>
+            <p>No pending approvals</p>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- All Landlords Section -->
+      <mat-card class="section-card" style="margin-top: 24px;">
+        <mat-card-header>
+          <mat-card-title>
+            <mat-icon>people</mat-icon>
+            All Landlords
+          </mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div *ngIf="!loading; else loadingTemplate">
+            <div *ngFor="let landlord of allLandlords" class="landlord-item">
+              <div class="landlord-info">
+                <h4>{{ landlord.user?.name }}</h4>
+                <p>{{ landlord.user?.email }}</p>
+                <p class="status-badge" [class]="'status-' + landlord.status">
+                  Status: {{ landlord.status }}
+                </p>
+                <p class="landlord-date">Properties: {{ landlord.properties?.length || 0 }}</p>
+              </div>
+            </div>
+            <div *ngIf="allLandlords.length === 0" class="empty-state">
+              <mat-icon>people_outline</mat-icon>
+              <p>No landlords found</p>
+            </div>
+          </div>
+          <ng-template #loadingTemplate>
+            <app-loading-spinner></app-loading-spinner>
+          </ng-template>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <!-- Users Management View -->
+    <div *ngIf="currentView === 'users'">
+      <div class="dashboard-header">
+        <h1>User Management</h1>
+        <p class="dashboard-subtitle">Manage all system users</p>
+      </div>
+      <mat-card class="section-card">
+        <mat-card-content>
+          <div *ngIf="!loading; else loadingTemplate">
+            <div *ngFor="let user of allUsers" class="user-item">
+              <div class="user-info">
+                <h4>{{ user.name }}</h4>
+                <p>{{ user.email }}</p>
+                <p>Role: {{ user.role }}</p>
+                <p *ngIf="user.landlord_status">Landlord Status: {{ user.landlord_status }}</p>
+              </div>
+              <div class="actions">
+                <button mat-button color="warn" (click)="deleteUser(user.id)">
+                  <mat-icon>delete</mat-icon>
+                  Delete
+                </button>
+              </div>
+            </div>
+            <div *ngIf="allUsers.length === 0" class="empty-state">
+              <mat-icon>person_outline</mat-icon>
+              <p>No users found</p>
+            </div>
+          </div>
+          <ng-template #loadingTemplate>
+            <app-loading-spinner></app-loading-spinner>
+          </ng-template>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <!-- Properties Management View -->
+    <div *ngIf="currentView === 'properties'">
+      <div class="dashboard-header">
+        <h1>Property Management</h1>
+        <p class="dashboard-subtitle">Manage all properties in the system</p>
+      </div>
+      <mat-card class="section-card">
+        <mat-card-content>
+          <div *ngIf="!loading; else loadingTemplate">
+            <div *ngFor="let property of allProperties" class="property-item">
+              <div class="property-info">
+                <h4>{{ property.title }}</h4>
+                <p>{{ property.address }}, {{ property.city }}</p>
+                <p>Type: {{ property.type }} | Status: {{ property.status }}</p>
+                <p>Price: {{ property.price | currency:'PHP':'symbol':'1.0-0' }}</p>
+                <p>Landlord: {{ property.landlord?.user?.name }}</p>
+              </div>
+              <div class="actions">
+                <button mat-button color="warn" (click)="deleteAdminProperty(property.id)">
+                  <mat-icon>delete</mat-icon>
+                  Delete
+                </button>
+              </div>
+            </div>
+            <div *ngIf="allProperties.length === 0" class="empty-state">
+              <mat-icon>home</mat-icon>
+              <p>No properties found</p>
+            </div>
+          </div>
+          <ng-template #loadingTemplate>
+            <app-loading-spinner></app-loading-spinner>
+          </ng-template>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <!-- Rental Requests View -->
+    <div *ngIf="currentView === 'requests'">
+      <div class="dashboard-header">
+        <h1>All Rental Requests</h1>
+        <p class="dashboard-subtitle">View all rental requests in the system</p>
+      </div>
+      <mat-card class="section-card">
+        <mat-card-content>
+          <div *ngIf="!loading; else loadingTemplate">
+            <div *ngFor="let request of allRentalRequests" class="request-item">
+              <div class="request-info">
+                <h4>{{ request.property?.title }}</h4>
+                <p>Tenant: {{ request.tenant?.name }} ({{ request.tenant?.email }})</p>
+                <p>Status: {{ request.status }}</p>
+                <p *ngIf="request.message">Message: {{ request.message }}</p>
+              </div>
+            </div>
+            <div *ngIf="allRentalRequests.length === 0" class="empty-state">
+              <mat-icon>request_quote</mat-icon>
+              <p>No rental requests found</p>
+            </div>
+          </div>
+          <ng-template #loadingTemplate>
+            <app-loading-spinner></app-loading-spinner>
+          </ng-template>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <!-- Bids View -->
+    <div *ngIf="currentView === 'bids'">
+      <div class="dashboard-header">
+        <h1>All Bids</h1>
+        <p class="dashboard-subtitle">View all bids in the system</p>
+      </div>
+      <mat-card class="section-card">
+        <mat-card-content>
+          <div *ngIf="!loading; else loadingTemplate">
+            <div *ngFor="let bid of allBids" class="bid-item">
+              <div class="bid-info">
+                <h4>{{ bid.property?.title }}</h4>
+                <p>Tenant: {{ bid.tenant?.name }} ({{ bid.tenant?.email }})</p>
+                <p>Bid Amount: {{ bid.amount | currency:'PHP':'symbol':'1.0-0' }}</p>
+                <p>Status: {{ bid.status }}</p>
+              </div>
+            </div>
+            <div *ngIf="allBids.length === 0" class="empty-state">
+              <mat-icon>gavel</mat-icon>
+              <p>No bids found</p>
+            </div>
+          </div>
+          <ng-template #loadingTemplate>
+            <app-loading-spinner></app-loading-spinner>
+          </ng-template>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <!-- Reports View -->
+    <div *ngIf="currentView === 'reports'">
+      <div class="dashboard-header">
+        <h1>System Reports</h1>
+        <p class="dashboard-subtitle">View comprehensive statistics and analytics</p>
+      </div>
+      <div class="stats-grid">
+        <mat-card class="stat-card report-card">
+          <mat-card-header>
+            <mat-card-title>
+              <mat-icon>people</mat-icon>
+              Landlords Report
+            </mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <div class="report-item">
+              <span class="report-label">Approved:</span>
+              <span class="report-value">{{ reports.landlords?.approved || 0 }}</span>
+            </div>
+            <div class="report-item">
+              <span class="report-label">Pending:</span>
+              <span class="report-value">{{ reports.landlords?.pending || 0 }}</span>
+            </div>
+            <div class="report-item">
+              <span class="report-label">Rejected:</span>
+              <span class="report-value">{{ reports.landlords?.rejected || 0 }}</span>
+            </div>
+            <div class="report-item total">
+              <span class="report-label">Total:</span>
+              <span class="report-value">{{ reports.landlords?.total || 0 }}</span>
+            </div>
+          </mat-card-content>
+        </mat-card>
+        <mat-card class="stat-card report-card">
+          <mat-card-header>
+            <mat-card-title>
+              <mat-icon>home</mat-icon>
+              Properties Report
+            </mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <div class="report-item">
+              <span class="report-label">Available:</span>
+              <span class="report-value">{{ reports.properties?.available || 0 }}</span>
+            </div>
+            <div class="report-item">
+              <span class="report-label">Rented:</span>
+              <span class="report-value">{{ reports.properties?.rented || 0 }}</span>
+            </div>
+            <div class="report-item">
+              <span class="report-label">Sold:</span>
+              <span class="report-value">{{ reports.properties?.sold || 0 }}</span>
+            </div>
+            <div class="report-item total">
+              <span class="report-label">Total:</span>
+              <span class="report-value">{{ reports.properties?.total || 0 }}</span>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </div>
+  </div>
+</div>
+

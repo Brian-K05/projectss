@@ -1,0 +1,72 @@
+<mat-toolbar class="header-toolbar">
+  <div class="header-content">
+    <a routerLink="/" class="logo">
+      <span class="gradient-text">PropertyRental</span>
+    </a>
+
+    <!-- Public Navigation -->
+    <nav class="nav-links" *ngIf="!authService.isAuthenticated()">
+      <a routerLink="/" routerLinkActive="active">Home</a>
+      <a routerLink="/properties" routerLinkActive="active">Properties</a>
+      <a routerLink="/about" routerLinkActive="active">About</a>
+      <a routerLink="/contact" routerLinkActive="active">Contact</a>
+    </nav>
+
+    <!-- Admin Navigation -->
+    <nav class="nav-links" *ngIf="authService.isAuthenticated() && authService.isAdmin()">
+      <a routerLink="/" routerLinkActive="active">Home</a>
+      <a routerLink="/properties" routerLinkActive="active">Properties</a>
+      <a routerLink="/about" routerLinkActive="active">About</a>
+      <a routerLink="/contact" routerLinkActive="active">Contact</a>
+      <a routerLink="/admin/landlords" routerLinkActive="active">Pending Landlords</a>
+      <a routerLink="/admin/reports" routerLinkActive="active">Reports</a>
+    </nav>
+
+    <!-- Landlord Navigation -->
+    <nav class="nav-links" *ngIf="authService.isAuthenticated() && authService.isLandlord()">
+      <a routerLink="/" routerLinkActive="active">Home</a>
+      <a routerLink="/properties" routerLinkActive="active">Properties</a>
+      <a routerLink="/about" routerLinkActive="active">About</a>
+      <a routerLink="/contact" routerLinkActive="active">Contact</a>
+      <a routerLink="/landlord/properties" routerLinkActive="active">My Properties</a>
+      <a routerLink="/landlord/rental-requests" routerLinkActive="active">Rental Requests</a>
+      <a routerLink="/landlord/bids" routerLinkActive="active">Bids</a>
+    </nav>
+
+    <!-- Tenant Navigation -->
+    <nav class="nav-links" *ngIf="authService.isAuthenticated() && authService.isTenant()">
+      <a routerLink="/" routerLinkActive="active">Home</a>
+      <a routerLink="/properties" routerLinkActive="active">Properties</a>
+      <a routerLink="/about" routerLinkActive="active">About</a>
+      <a routerLink="/contact" routerLinkActive="active">Contact</a>
+      <a routerLink="/tenant/requests" routerLinkActive="active">My Requests</a>
+      <a routerLink="/tenant/bids" routerLinkActive="active">My Bids</a>
+    </nav>
+
+    <div class="user-section" *ngIf="authService.isAuthenticated(); else authButtons">
+      <button mat-button [matMenuTriggerFor]="userMenu" class="user-button">
+        <mat-icon>account_circle</mat-icon>
+        <span>{{ (user$ | async)?.name }}</span>
+        <mat-icon>arrow_drop_down</mat-icon>
+      </button>
+      <mat-menu #userMenu="matMenu">
+        <button mat-menu-item [routerLink]="getDashboardRoute()">
+          <mat-icon>dashboard</mat-icon>
+          <span>Dashboard</span>
+        </button>
+        <button mat-menu-item (click)="logout()">
+          <mat-icon>logout</mat-icon>
+          <span>Logout</span>
+        </button>
+      </mat-menu>
+    </div>
+
+    <ng-template #authButtons>
+      <div class="auth-buttons">
+        <button mat-button routerLink="/auth/login">Login</button>
+        <button mat-raised-button color="primary" routerLink="/auth/register">Sign Up</button>
+      </div>
+    </ng-template>
+  </div>
+</mat-toolbar>
+

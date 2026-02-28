@@ -1,0 +1,36 @@
+<div class="search-bar-container">
+  <form [formGroup]="searchForm" (ngSubmit)="onSearch()" class="search-form">
+    <mat-form-field appearance="outline" class="search-field">
+      <mat-label>Property Type</mat-label>
+      <mat-select formControlName="type">
+        <mat-option value="">All Types</mat-option>
+        <mat-option value="rent">For Rent</mat-option>
+        <mat-option value="sale">For Sale</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="search-field">
+      <mat-label>Location/Area</mat-label>
+      <input matInput formControlName="city" placeholder="e.g., Downtown, Abucay">
+      <mat-icon matPrefix>location_on</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="search-field">
+      <mat-label>Min Price</mat-label>
+      <input matInput type="number" formControlName="min_price" placeholder="Min">
+      <span matPrefix>₱&nbsp;</span>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="search-field">
+      <mat-label>Max Price</mat-label>
+      <input matInput type="number" formControlName="max_price" placeholder="Max">
+      <span matPrefix>₱&nbsp;</span>
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" type="submit" class="search-button">
+      <mat-icon>search</mat-icon>
+      Search Properties
+    </button>
+  </form>
+</div>
+

@@ -1,0 +1,181 @@
+<app-header></app-header>
+
+<div class="landlord-dashboard">
+  <div class="container">
+    <div *ngIf="authService.isLandlordApproved(); else pendingApproval">
+      <!-- Dashboard View -->
+      <div *ngIf="currentView === 'dashboard'">
+        <div class="dashboard-header">
+          <h1>Landlord Dashboard</h1>
+          <button 
+            mat-raised-button 
+            color="primary"
+            routerLink="/landlord/properties/new"
+            class="add-property-btn">
+            <mat-icon>add</mat-icon>
+            Add New Property
+          </button>
+        </div>
+        <div class="properties-section">
+          <h2>My Properties</h2>
+          <div class="properties-grid" *ngIf="!loading; else loadingTemplate">
+            <mat-card *ngFor="let property of properties" class="property-card-item">
+              <app-property-card [property]="property"></app-property-card>
+              <div class="property-actions">
+                <button 
+                  mat-raised-button 
+                  color="primary"
+                  [routerLink]="['/landlord/properties', property.id, 'edit']"
+                  class="action-btn">
+                  <mat-icon>edit</mat-icon>
+                  Edit
+                </button>
+                <button 
+                  mat-raised-button 
+                  color="warn"
+                  (click)="deleteProperty(property.id)"
+                  class="action-btn">
+                  <mat-icon>delete</mat-icon>
+                  Delete
+                </button>
+              </div>
+            </mat-card>
+          </div>
+          <ng-template #loadingTemplate>
+            <app-loading-spinner></app-loading-spinner>
+          </ng-template>
+          <div *ngIf="!loading && properties.length === 0" class="empty-state">
+            <mat-icon class="empty-icon">home</mat-icon>
+            <h3>No properties listed yet</h3>
+            <p>Start by adding your first property</p>
+            <button 
+              mat-raised-button 
+              color="primary"
+              routerLink="/landlord/properties/new">
+              <mat-icon>add</mat-icon>
+              Add Your First Property
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Properties View -->
+      <div *ngIf="currentView === 'properties'">
+        <div class="properties-header">
+          <h1>My Properties</h1>
+          <button 
+            mat-raised-button 
+            color="primary"
+            routerLink="/landlord/properties/new"
+            class="add-property-btn">
+            <mat-icon>add</mat-icon>
+            Add New Property
+          </button>
+        </div>
+        <div class="properties-grid" *ngIf="!loading; else loadingTemplate">
+          <div *ngFor="let property of properties" class="property-item">
+            <app-property-card [property]="property"></app-property-card>
+            <div class="property-actions">
+              <button 
+                mat-icon-button 
+                color="primary"
+                [routerLink]="['/landlord/properties', property.id, 'edit']"
+                title="Edit Property">
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button 
+                mat-icon-button 
+                color="warn"
+                (click)="deleteProperty(property.id)"
+                title="Delete Property">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </div>
+          </div>
+        </div>
+        <ng-template #loadingTemplate>
+          <app-loading-spinner></app-loading-spinner>
+        </ng-template>
+        <div *ngIf="!loading && properties.length === 0" class="empty-state">
+          <mat-icon class="empty-icon">home</mat-icon>
+          <h3>No properties listed yet</h3>
+          <p>Start by adding your first property</p>
+          <button 
+            mat-raised-button 
+            color="primary"
+            routerLink="/landlord/properties/new">
+            <mat-icon>add</mat-icon>
+            Add Your First Property
+          </button>
+        </div>
+      </div>
+
+      <!-- Rental Requests View -->
+      <div *ngIf="currentView === 'rental-requests'">
+        <h1>Rental Requests</h1>
+        <div *ngIf="!loading; else loadingTemplate">
+          <mat-card *ngFor="let request of rentalRequests" class="request-card">
+            <mat-card-content>
+              <h3>{{ request.property?.title }}</h3>
+              <p><strong>Tenant:</strong> {{ request.tenant?.name }} ({{ request.tenant?.email }})</p>
+              <p><strong>Status:</strong> {{ request.status }}</p>
+              <p *ngIf="request.message"><strong>Message:</strong> {{ request.message }}</p>
+              <div class="actions" *ngIf="request.status === 'pending'">
+                <button mat-raised-button color="primary" (click)="respondToRequest(request.id, 'accept')">
+                  Accept
+                </button>
+                <button mat-button (click)="respondToRequest(request.id, 'reject', 'Rejected by landlord')">
+                  Reject
+                </button>
+              </div>
+            </mat-card-content>
+          </mat-card>
+          <p *ngIf="rentalRequests.length === 0">No rental requests</p>
+        </div>
+        <ng-template #loadingTemplate>
+          <app-loading-spinner></app-loading-spinner>
+        </ng-template>
+      </div>
+
+      <!-- Bids View -->
+      <div *ngIf="currentView === 'bids'">
+        <h1>Property Bids</h1>
+        <div *ngIf="!loading; else loadingTemplate">
+          <mat-card *ngFor="let bid of bids" class="bid-card">
+            <mat-card-content>
+              <h3>{{ bid.property?.title }}</h3>
+              <p><strong>Tenant:</strong> {{ bid.tenant?.name }} ({{ bid.tenant?.email }})</p>
+              <p><strong>Bid Amount:</strong> {{ bid.amount | currency:'PHP':'symbol':'1.0-0' }}</p>
+              <p><strong>Property Price:</strong> {{ bid.property?.price | currency:'PHP':'symbol':'1.0-0' }}</p>
+              <p><strong>Status:</strong> {{ bid.status }}</p>
+              <div class="actions" *ngIf="bid.status === 'pending'">
+                <button mat-raised-button color="primary" (click)="respondToBid(bid.id, 'accept')">
+                  Accept Bid
+                </button>
+                <button mat-button (click)="respondToBid(bid.id, 'reject', 'Rejected by landlord')">
+                  Reject
+                </button>
+              </div>
+            </mat-card-content>
+          </mat-card>
+          <p *ngIf="bids.length === 0">No bids received</p>
+        </div>
+        <ng-template #loadingTemplate>
+          <app-loading-spinner></app-loading-spinner>
+        </ng-template>
+      </div>
+    </div>
+
+    <ng-template #pendingApproval>
+      <mat-card class="pending-card">
+        <mat-card-content>
+          <h2>Pending Approval</h2>
+          <p>Your landlord account is pending approval from the administrator.</p>
+        </mat-card-content>
+      </mat-card>
+    </ng-template>
+  </div>
+</div>
+
+<app-footer></app-footer>
+

@@ -1,0 +1,129 @@
+<app-header></app-header>
+
+<div class="property-list-container">
+  <div class="content-wrapper">
+    <!-- Filters Sidebar -->
+    <aside class="filters-sidebar">
+      <h2>Filter Properties</h2>
+      <p class="filter-note">All properties are located in Tacloban City, Leyte. Use location filter to search by specific areas or barangays.</p>
+      <div class="filters">
+        <mat-form-field appearance="outline">
+          <mat-label>Property Type</mat-label>
+          <mat-select [(ngModel)]="filters.type" (selectionChange)="applyFilters()">
+            <mat-option value="">All Types</mat-option>
+            <mat-option value="rent">For Rent</mat-option>
+            <mat-option value="sale">For Sale</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Location/Area</mat-label>
+          <input matInput [(ngModel)]="filters.city" placeholder="e.g., Downtown, Abucay, San Jose" (blur)="applyFilters()">
+          <mat-icon matPrefix>location_on</mat-icon>
+          <mat-hint>Search by area or barangay in Tacloban City</mat-hint>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Street/Address</mat-label>
+          <input matInput [(ngModel)]="filters.address" placeholder="e.g., Rizal Avenue, Real Street" (blur)="applyFilters()">
+          <mat-icon matPrefix>home</mat-icon>
+          <mat-hint>Search by specific street or address</mat-hint>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Min Price</mat-label>
+          <input matInput type="number" [(ngModel)]="filters.min_price" placeholder="Min" (blur)="applyFilters()">
+          <span matPrefix>₱&nbsp;</span>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Max Price</mat-label>
+          <input matInput type="number" [(ngModel)]="filters.max_price" placeholder="Max" (blur)="applyFilters()">
+          <span matPrefix>₱&nbsp;</span>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Bedrooms</mat-label>
+          <mat-select [(ngModel)]="filters.bedrooms" (selectionChange)="onLocalFilterChange()">
+            <mat-option [value]="null">Any</mat-option>
+            <mat-option [value]="1">1</mat-option>
+            <mat-option [value]="2">2</mat-option>
+            <mat-option [value]="3">3</mat-option>
+            <mat-option [value]="4">4+</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Bathrooms</mat-label>
+          <mat-select [(ngModel)]="filters.bathrooms" (selectionChange)="onLocalFilterChange()">
+            <mat-option [value]="null">Any</mat-option>
+            <mat-option [value]="1">1</mat-option>
+            <mat-option [value]="2">2</mat-option>
+            <mat-option [value]="3">3+</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <div class="filter-buttons">
+          <button mat-raised-button color="primary" (click)="applyFilters()" class="apply-button">
+            Apply Filters
+          </button>
+          <button mat-stroked-button (click)="clearFilters()" class="clear-button">
+            Clear All
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Properties Section -->
+    <div class="properties-section">
+      <div class="properties-header">
+        <h2>Available Properties</h2>
+        <div class="controls">
+          <mat-form-field appearance="outline" class="sort-field">
+            <mat-label>Sort By</mat-label>
+            <mat-select [(ngModel)]="sortOption" (selectionChange)="onSortChange()">
+              <mat-option *ngFor="let option of sortOptions" [value]="option.value">
+                {{ option.label }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+          <div class="view-toggle">
+            <button mat-icon-button (click)="toggleView()" [class.active]="viewMode === 'grid'" title="Grid View">
+              <mat-icon>grid_view</mat-icon>
+            </button>
+            <button mat-icon-button (click)="toggleView()" [class.active]="viewMode === 'list'" title="List View">
+              <mat-icon>view_list</mat-icon>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="!loading; else loadingTemplate">
+        <div *ngIf="filteredProperties.length > 0; else emptyState">
+          <div [class.properties-grid]="viewMode === 'grid'" [class.properties-list]="viewMode === 'list'">
+            <app-property-card
+              *ngFor="let property of filteredProperties"
+              [property]="property">
+            </app-property-card>
+          </div>
+        </div>
+        <ng-template #emptyState>
+          <div class="empty-state">
+            <mat-icon class="empty-icon">search_off</mat-icon>
+            <h3>No properties found</h3>
+            <p>Try adjusting your filters to see more results</p>
+            <button mat-raised-button color="primary" (click)="clearFilters()">
+              Clear Filters
+            </button>
+          </div>
+        </ng-template>
+      </div>
+      <ng-template #loadingTemplate>
+        <app-loading-spinner></app-loading-spinner>
+      </ng-template>
+    </div>
+  </div>
+</div>
+
+<app-footer></app-footer>
+

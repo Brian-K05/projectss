@@ -1,0 +1,119 @@
+<app-header></app-header>
+
+<section class="contact-hero">
+  <div class="container">
+    <h1 class="hero-title">Contact Us</h1>
+    <p class="hero-subtitle">We're here to help! Get in touch with our team</p>
+  </div>
+</section>
+
+<section class="contact-section">
+  <div class="container">
+    <div class="contact-wrapper">
+      <!-- Contact Form -->
+      <div class="contact-form-section">
+        <h2>Send us a Message</h2>
+        <p class="form-subtitle">Fill out the form below and we'll get back to you as soon as possible.</p>
+        
+        <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="contact-form">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Your Name</mat-label>
+            <input matInput formControlName="name" placeholder="John Doe">
+            <mat-icon matPrefix>person</mat-icon>
+            <mat-error *ngIf="contactForm.get('name')?.hasError('required')">
+              Name is required
+            </mat-error>
+            <mat-error *ngIf="contactForm.get('name')?.hasError('minlength')">
+              Name must be at least 2 characters
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Email Address</mat-label>
+            <input matInput type="email" formControlName="email" placeholder="john@example.com">
+            <mat-icon matPrefix>email</mat-icon>
+            <mat-error *ngIf="contactForm.get('email')?.hasError('required')">
+              Email is required
+            </mat-error>
+            <mat-error *ngIf="contactForm.get('email')?.hasError('email')">
+              Please enter a valid email
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Subject</mat-label>
+            <input matInput formControlName="subject" placeholder="How can we help?">
+            <mat-icon matPrefix>subject</mat-icon>
+            <mat-error *ngIf="contactForm.get('subject')?.hasError('required')">
+              Subject is required
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Message</mat-label>
+            <textarea matInput formControlName="message" rows="6" placeholder="Your message here..."></textarea>
+            <mat-error *ngIf="contactForm.get('message')?.hasError('required')">
+              Message is required
+            </mat-error>
+            <mat-error *ngIf="contactForm.get('message')?.hasError('minlength')">
+              Message must be at least 10 characters
+            </mat-error>
+          </mat-form-field>
+
+          <button 
+            mat-raised-button 
+            color="primary" 
+            type="submit" 
+            class="submit-button"
+            [disabled]="submitting || contactForm.invalid">
+            <mat-icon *ngIf="!submitting">send</mat-icon>
+            <mat-spinner *ngIf="submitting" diameter="20" class="inline-spinner"></mat-spinner>
+            <span>{{ submitting ? 'Sending...' : 'Send Message' }}</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Contact Information -->
+      <div class="contact-info-section">
+        <h2>Get in Touch</h2>
+        <p class="info-subtitle">We'd love to hear from you. Choose your preferred method of contact.</p>
+        
+        <div class="contact-info-list">
+          <div *ngFor="let info of contactInfo" class="contact-info-item">
+            <mat-icon class="info-icon">{{ info.icon }}</mat-icon>
+            <div class="info-content">
+              <h3>{{ info.title }}</h3>
+              <a *ngIf="info.link" [href]="info.link" class="info-link">{{ info.value }}</a>
+              <span *ngIf="!info.link" class="info-text">{{ info.value }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="social-section">
+          <h3>Follow Us</h3>
+          <div class="social-links">
+            <a href="#" class="social-link" aria-label="Facebook">
+              <mat-icon>facebook</mat-icon>
+              <span>Facebook</span>
+            </a>
+            <a href="#" class="social-link" aria-label="Twitter">
+              <mat-icon>twitter</mat-icon>
+              <span>Twitter</span>
+            </a>
+            <a href="#" class="social-link" aria-label="Instagram">
+              <mat-icon>instagram</mat-icon>
+              <span>Instagram</span>
+            </a>
+            <a href="#" class="social-link" aria-label="LinkedIn">
+              <mat-icon>linkedin</mat-icon>
+              <span>LinkedIn</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<app-footer></app-footer>
+

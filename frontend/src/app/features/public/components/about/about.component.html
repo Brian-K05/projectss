@@ -1,0 +1,85 @@
+<app-header></app-header>
+
+<section class="about-hero">
+  <div class="container">
+    <h1 class="hero-title">About PropertyRental</h1>
+    <p class="hero-subtitle">Your trusted partner in finding the perfect property</p>
+  </div>
+</section>
+
+<section class="about-mission">
+  <div class="container">
+    <div class="mission-content">
+      <div class="mission-text">
+        <h2>Our Mission</h2>
+        <p>
+          At PropertyRental, we believe everyone in Tacloban City deserves to find their perfect home. 
+          Our mission is to connect tenants with quality properties and help landlords 
+          manage their listings efficiently throughout Tacloban City. We're committed to making the property 
+          rental and sales process simple, transparent, and accessible to everyone in our community.
+        </p>
+        <p>
+          Whether you're looking for a cozy apartment to rent or a house to buy in Tacloban City, 
+          or you're a landlord wanting to list your property, we're here to make 
+          the process smooth and stress-free.
+        </p>
+      </div>
+      <div class="mission-image">
+        <mat-icon class="mission-icon">business</mat-icon>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about-features">
+  <div class="container">
+    <h2 class="section-title">Why Choose Us</h2>
+    <div class="features-grid">
+      <mat-card *ngFor="let feature of features" class="feature-card">
+        <mat-card-content>
+          <mat-icon class="feature-icon">{{ feature.icon }}</mat-icon>
+          <h3>{{ feature.title }}</h3>
+          <p>{{ feature.description }}</p>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</section>
+
+<section class="about-stats">
+  <div class="container">
+    <h2 class="section-title">Our Impact</h2>
+    <div class="stats-grid">
+      <div *ngFor="let stat of stats" class="stat-item">
+        <div class="stat-value">{{ stat.value }}</div>
+        <div class="stat-label">{{ stat.label }}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about-team">
+  <div class="container">
+    <h2 class="section-title">How We Work</h2>
+    <div class="team-content">
+      <div class="team-item">
+        <div class="team-number">1</div>
+        <h3>For Tenants</h3>
+        <p>Browse properties, submit rental requests or place bids, and get approved by landlords. Simple and straightforward.</p>
+      </div>
+      <div class="team-item">
+        <div class="team-number">2</div>
+        <h3>For Landlords</h3>
+        <p>List your properties, manage rental requests and bids, and connect with qualified tenants. All in one platform.</p>
+      </div>
+      <div class="team-item">
+        <div class="team-number">3</div>
+        <h3>For Everyone</h3>
+        <p>Secure, verified, and user-friendly platform designed to make property transactions easy and transparent.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<app-footer></app-footer>
+

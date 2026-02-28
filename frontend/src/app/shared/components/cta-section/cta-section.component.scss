@@ -1,0 +1,56 @@
+.cta-section {
+  padding: 80px 20px;
+  text-align: center;
+
+  &.primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+  }
+
+  &.secondary {
+    background: #f8f9fa;
+    color: #333;
+  }
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.cta-title {
+  font-size: 2.5rem;
+  margin-bottom: 16px;
+  color: inherit;
+}
+
+.cta-subtitle {
+  font-size: 1.2rem;
+  margin-bottom: 32px;
+  opacity: 0.9;
+  color: inherit;
+}
+
+.cta-button {
+  padding: 16px 48px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  }
+}
+
+@media (max-width: 768px) {
+  .cta-title {
+    font-size: 2rem;
+  }
+
+  .cta-subtitle {
+    font-size: 1rem;
+  }
+}
+

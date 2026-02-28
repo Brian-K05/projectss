@@ -1,0 +1,220 @@
+.tenant-dashboard {
+  min-height: 100vh;
+  padding: var(--spacing-3xl) var(--spacing-xl);
+  background: var(--light-surface);
+  
+  @media (max-width: 768px) {
+    padding: var(--spacing-xl) var(--spacing-md);
+  }
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 800;
+  margin-bottom: var(--spacing-3xl);
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+::ng-deep .mat-mdc-tab-group {
+  background: var(--light-bg);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-lg);
+  padding: var(--spacing-lg);
+  border: 1px solid var(--border-light);
+  
+  .mat-mdc-tab-header {
+    border-bottom: 2px solid var(--border-light);
+    margin-bottom: var(--spacing-xl);
+  }
+  
+  .mat-mdc-tab-label {
+    font-weight: 600;
+    font-size: 0.9375rem;
+    text-transform: none;
+    letter-spacing: 0.025em;
+  }
+}
+
+.requests-list, .bids-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr));
+  gap: var(--spacing-xl);
+  margin-top: var(--spacing-xl);
+  
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.request-card, .bid-card {
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-light);
+  transition: all var(--transition-base);
+  overflow: hidden;
+  
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-xl);
+    border-color: var(--primary-light);
+  }
+  
+  ::ng-deep .mat-mdc-card-content {
+    padding: var(--spacing-xl);
+    
+    h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: var(--spacing-md);
+      color: var(--text-primary);
+    }
+    
+    p {
+      color: var(--text-secondary);
+      margin-bottom: var(--spacing-sm);
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+}
+
+.rejection-reason {
+  color: #f44336;
+  font-style: italic;
+  margin-top: 8px;
+  padding: 8px;
+  background: #ffebee;
+  border-radius: 4px;
+}
+
+.become-landlord-banner {
+  margin-bottom: 32px;
+}
+
+.landlord-banner-card {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.banner-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+
+.banner-text {
+  flex: 1;
+
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.75rem;
+    margin-bottom: 12px;
+    color: white;
+
+    mat-icon {
+      font-size: 32px;
+      width: 32px;
+      height: 32px;
+    }
+  }
+
+  p {
+    font-size: 1.1rem;
+    opacity: 0.95;
+    color: white;
+    margin: 0;
+  }
+}
+
+.banner-button {
+  flex-shrink: 0;
+  height: 48px;
+  padding: 0 32px;
+  font-size: 1rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: white;
+  color: #667eea;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.9);
+  }
+}
+
+.application-status-banner {
+  margin-bottom: 32px;
+}
+
+.status-banner {
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+  &.pending {
+    border-left: 4px solid #ff9800;
+  }
+}
+
+.status-content {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+
+  mat-icon {
+    font-size: 40px;
+    width: 40px;
+    height: 40px;
+    color: #ff9800;
+    flex-shrink: 0;
+  }
+
+  .status-text {
+    flex: 1;
+
+    h3 {
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+      color: #333;
+    }
+
+    p {
+      color: #666;
+      margin: 0;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .banner-content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .banner-button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .status-content {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+

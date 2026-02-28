@@ -1,0 +1,17 @@
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: var(--spacing-4xl);
+  min-height: 400px;
+  
+  ::ng-deep .mat-mdc-progress-spinner {
+    width: 60px !important;
+    height: 60px !important;
+    
+    circle {
+      stroke: var(--primary-color);
+    }
+  }
+}
+

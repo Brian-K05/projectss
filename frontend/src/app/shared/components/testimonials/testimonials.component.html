@@ -1,0 +1,31 @@
+<section class="testimonials-section">
+  <div class="container">
+    <h2 class="section-title">What Our Users Say</h2>
+    <p class="section-subtitle">Real experiences from our community</p>
+    <div class="testimonials-grid">
+      <mat-card *ngFor="let testimonial of testimonials" class="testimonial-card">
+        <mat-card-content>
+          <div class="testimonial-header">
+            <div class="user-info">
+              <div class="user-avatar">
+                <mat-icon *ngIf="!testimonial.userPhoto">account_circle</mat-icon>
+                <img *ngIf="testimonial.userPhoto" [src]="testimonial.userPhoto" [alt]="testimonial.userName">
+              </div>
+              <div class="user-details">
+                <h4 class="user-name">{{ testimonial.userName }}</h4>
+                <p class="user-role">{{ testimonial.userRole === 'tenant' ? 'Tenant' : 'Landlord' }}</p>
+              </div>
+            </div>
+            <div class="rating">
+              <mat-icon *ngFor="let filled of getStars(testimonial.rating)" class="star filled">star</mat-icon>
+              <mat-icon *ngFor="let empty of getStars(5 - testimonial.rating)" class="star">star_border</mat-icon>
+            </div>
+          </div>
+          <p class="testimonial-comment">"{{ testimonial.comment }}"</p>
+          <p *ngIf="testimonial.propertyTitle" class="property-title">{{ testimonial.propertyTitle }}</p>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</section>
+

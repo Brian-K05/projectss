@@ -1,0 +1,15 @@
+<section class="statistics-section">
+  <div class="container">
+    <h2 class="section-title">Our Impact</h2>
+    <div class="stats-grid">
+      <mat-card *ngFor="let stat of displayedStats" class="stat-card">
+        <mat-card-content>
+          <mat-icon class="stat-icon">{{ stat.icon }}</mat-icon>
+          <div class="stat-value">{{ stat.value | number }}</div>
+          <div class="stat-label">{{ stat.label }}</div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</section>
+

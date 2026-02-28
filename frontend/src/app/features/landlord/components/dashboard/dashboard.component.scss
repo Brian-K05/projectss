@@ -1,0 +1,166 @@
+.landlord-dashboard {
+  min-height: 100vh;
+  padding: var(--spacing-3xl) var(--spacing-xl);
+  background: var(--light-surface);
+  
+  @media (max-width: 768px) {
+    padding: var(--spacing-xl) var(--spacing-md);
+  }
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 800;
+  margin-bottom: var(--spacing-3xl);
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.properties-section {
+  margin-top: var(--spacing-3xl);
+
+  h2 {
+    margin-bottom: var(--spacing-2xl);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+  }
+}
+
+.properties-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 350px), 1fr));
+  gap: var(--spacing-2xl);
+  
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-xl);
+  }
+}
+
+.dashboard-header,
+.properties-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.add-property-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+}
+
+.property-card-item {
+  position: relative;
+  padding-bottom: 60px;
+}
+
+.property-actions {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.98);
+  border-top: 1px solid #eee;
+  z-index: 10;
+
+  .action-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+}
+
+.empty-state {
+  text-align: center;
+  padding: 80px 20px;
+  color: #666;
+
+  .empty-icon {
+    font-size: 80px;
+    width: 80px;
+    height: 80px;
+    color: #ccc;
+    margin-bottom: 24px;
+  }
+
+  h3 {
+    font-size: 1.5rem;
+    margin-bottom: 12px;
+    color: #333;
+  }
+
+  p {
+    font-size: 1rem;
+    margin-bottom: 24px;
+  }
+
+  button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 auto;
+  }
+}
+
+.request-card,
+.bid-card {
+  margin-bottom: 24px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+  h3 {
+    font-size: 1.3rem;
+    margin-bottom: 12px;
+    color: #333;
+  }
+
+  p {
+    margin-bottom: 8px;
+    color: #666;
+  }
+
+  .actions {
+    margin-top: 16px;
+    display: flex;
+    gap: 12px;
+  }
+}
+
+.pending-card {
+  margin-top: var(--spacing-2xl);
+  text-align: center;
+  padding: var(--spacing-4xl);
+  background: var(--light-bg);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border-light);
+  
+  ::ng-deep .mat-mdc-card-content {
+    padding: 0;
+  }
+  
+  p {
+    color: var(--text-secondary);
+    font-size: 1.125rem;
+    margin: 0;
+  }
+}
+

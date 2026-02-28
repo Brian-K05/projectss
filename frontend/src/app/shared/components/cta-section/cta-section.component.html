@@ -1,0 +1,14 @@
+<section class="cta-section" [class.primary]="variant === 'primary'" [class.secondary]="variant === 'secondary'">
+  <div class="container">
+    <h2 class="cta-title">{{ title }}</h2>
+    <p class="cta-subtitle" *ngIf="subtitle">{{ subtitle }}</p>
+    <button 
+      mat-raised-button 
+      [color]="variant === 'primary' ? 'primary' : 'accent'"
+      class="cta-button"
+      (click)="onButtonClick()">
+      {{ buttonText }}
+    </button>
+  </div>
+</section>
+

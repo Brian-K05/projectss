@@ -1,0 +1,94 @@
+<app-header></app-header>
+
+<div class="property-detail-container" *ngIf="!loading && property">
+  <div class="property-images">
+    <div class="main-image">
+      <img [src]="getImageUrl(property.images?.[selectedImageIndex]?.image_path || '', property.images?.[selectedImageIndex]?.image_url)" [alt]="property.title">
+    </div>
+    <div class="thumbnail-images" *ngIf="property.images && property.images.length > 1">
+      <img
+        *ngFor="let image of property.images; let i = index"
+        [src]="getImageUrl(image.image_path, image.image_url)"
+        [class.active]="i === selectedImageIndex"
+        (click)="selectedImageIndex = i"
+        [alt]="property.title">
+    </div>
+  </div>
+
+  <div class="property-info">
+    <div class="property-header">
+      <h1>{{ property.title }}</h1>
+      <div class="property-badge" [class]="'badge-' + property.type">
+        {{ property.type | titlecase }}
+      </div>
+    </div>
+    <p class="property-location">
+      <mat-icon>location_on</mat-icon>
+      {{ property.address }}, {{ property.city }}, {{ property.state }}
+    </p>
+    <p class="property-price gradient-text">{{ formatPrice(property.price) }}</p>
+    <div class="property-details">
+      <div *ngIf="property.bedrooms">
+        <mat-icon>bed</mat-icon>
+        <span>{{ property.bedrooms }} Bedrooms</span>
+      </div>
+      <div *ngIf="property.bathrooms">
+        <mat-icon>bathroom</mat-icon>
+        <span>{{ property.bathrooms }} Bathrooms</span>
+      </div>
+      <div *ngIf="property.area">
+        <mat-icon>square_foot</mat-icon>
+        <span>{{ property.area }} sqm</span>
+      </div>
+    </div>
+    <div class="property-description">
+      <h3>Description</h3>
+      <p>{{ property.description }}</p>
+    </div>
+    <div class="property-actions">
+      <!-- Tenant Actions -->
+      <div *ngIf="authService.isAuthenticated() && authService.isTenant()">
+        <button
+          *ngIf="property.type === 'rent' && property.status === 'available'"
+          mat-raised-button
+          color="primary"
+          (click)="submitRentalRequest()">
+          Request to Rent
+        </button>
+        <button
+          *ngIf="property.type === 'sale' && property.status === 'available'"
+          mat-raised-button
+          color="accent"
+          (click)="placeBid()">
+          Place Bid
+        </button>
+      </div>
+      
+      <!-- Landlord Actions (if property owner) -->
+      <div *ngIf="authService.isAuthenticated() && authService.isLandlord() && authService.isLandlordApproved()">
+        <button 
+          mat-raised-button 
+          color="primary"
+          [routerLink]="['/landlord/properties', property.id, 'edit']">
+          <mat-icon>edit</mat-icon>
+          Edit Property
+        </button>
+      </div>
+      
+      <!-- Public Actions -->
+      <div *ngIf="!authService.isAuthenticated()">
+        <button 
+          mat-raised-button 
+          color="primary"
+          routerLink="/auth/login">
+          Login to Request
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-loading-spinner *ngIf="loading"></app-loading-spinner>
+
+<app-footer></app-footer>
+

@@ -1,0 +1,28 @@
+<mat-card class="property-card hover-lift" (click)="viewDetails()">
+  <div class="property-image">
+    <img [src]="getImageUrl()" [alt]="property.title">
+    <div class="property-badge">
+      <span [class]="'badge-' + property.type">{{ property.type | titlecase }}</span>
+    </div>
+  </div>
+  <mat-card-content>
+    <h3 class="property-title">{{ property.title }}</h3>
+    <p class="property-location">
+      <mat-icon>location_on</mat-icon>
+      {{ property.city }}, {{ property.state }}
+    </p>
+    <div class="property-details">
+      <span *ngIf="property.bedrooms">
+        <mat-icon>bed</mat-icon> {{ property.bedrooms }}
+      </span>
+      <span *ngIf="property.bathrooms">
+        <mat-icon>bathroom</mat-icon> {{ property.bathrooms }}
+      </span>
+      <span *ngIf="property.area">
+        <mat-icon>square_foot</mat-icon> {{ property.area }} sqm
+      </span>
+    </div>
+    <p class="property-price gradient-text">{{ formatPrice(property.price) }}</p>
+  </mat-card-content>
+</mat-card>
+

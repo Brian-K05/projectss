@@ -1,0 +1,15 @@
+<section class="how-it-works-section">
+  <div class="container">
+    <h2 class="section-title">How It Works</h2>
+    <p class="section-subtitle">Get your perfect property in just 4 simple steps</p>
+    <div class="steps-grid">
+      <div *ngFor="let step of steps" class="step-card">
+        <div class="step-number">{{ step.number }}</div>
+        <mat-icon class="step-icon">{{ step.icon }}</mat-icon>
+        <h3 class="step-title">{{ step.title }}</h3>
+        <p class="step-description">{{ step.description }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
